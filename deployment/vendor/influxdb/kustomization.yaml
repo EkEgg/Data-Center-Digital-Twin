@@ -1,0 +1,4 @@
+resources:
+  - jobs.yaml
+  - statefulset.yaml
+  - services.yaml

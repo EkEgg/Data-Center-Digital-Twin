@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana--configmap
+  labels:
+    component: grafana
+data:
+  GF_DEFAULT_APP_MODE: development
+  GF_DEFAULT_INSTANCE_NAME: $(_POD_NAME)
+  GF_PATHS_DATA: /grafana/data
+  GF_SERVER_HTTP_PORT: "3000"
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: grafana--statefulset
+  labels:
+    component: grafana
+spec:
+  serviceName: grafana
+  selector:
+    matchLabels:
+      component: grafana
+  template:
+    metadata:
+      labels:
+        component: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:13.2.2-distroless-slim
+          envFrom:
+            - configMapRef:
+                name: grafana--configmap
+          env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          ports:
+            - name: http
+              containerPort: 3000
+          volumeMounts:
+            - name: data
+              mountPath: /grafana/data
+          resources:
+            requests:
+              memory: 320Mi
+              cpu: 100m
+            limits:
+              memory: 250Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          component: grafana
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Mi

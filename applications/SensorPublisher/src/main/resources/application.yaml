@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: SensorPublisher
+mqtt-publisher:
+  broker:
+    host: ${MQTT_PUBLISHER_BROKER_URL}
+    port: ${MQTT_PUBLISHER_BROKER_PORT}
+    protocol: ${MQTT_PUBLISHER_BROKER_PROTOCOL}
+  client-id: ${MQTT_PUBLISHER_CLIENT_ID}
+  topic: ${MQTT_PUBLISHER_TOPIC}
+  quality-of-service: ${MQTT_PUBLISHER_QOS}
+reading-value-generation:
+  strategy: ${READING_VALUE_GENERATION_STRATEGY}
+  time-multiplier: ${READING_VALUE_GENERATION_TIME_MULTIPLIER}
+  time-offset: ${READING_VALUE_GENERATION_TIME_OFFSET}
+  sine-multiplier: ${READING_VALUE_GENERATION_SINE_MULTIPLIER}
+  sine-offset: ${READING_VALUE_GENERATION_SINE_OFFSET}
+reading-outsourcing-worker:
+  rate: ${READING_OUTSOURCING_WORKER_RATE}

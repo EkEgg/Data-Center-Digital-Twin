@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: influxdb--init-job
+  labels:
+    component: influxdb
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: init
+          image: influxdb:3.11.5-core
+          command: [/bin/sh, /scripts/init.sh]
+          env:
+            - name: INFLUXDB_HOST
+              value: http://influxdb:8181
+            - name: INFLUXDB_DATABASE
+              value: dt-demo
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+      volumes:
+        - name: scripts
+          configMap:
+            name: influxdb--init-job--scripts
+            defaultMode: 0755
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: influxdb--init-job--scripts
+  labels:
+    component: influxdb
+data:
+  init.sh: |
+    #!/bin/sh
+
+    set -eu
+
+    if influxdb3 show databases --host "$INFLUXDB_HOST" --format json | grep -q "\"$INFLUXDB_DATABASE\""; then
+      echo "Database $INFLUXDB_DATABASE already exists."
+    else
+      influxdb3 create database "$INFLUXDB_DATABASE" --host "$INFLUXDB_HOST"
+      echo "Database $INFLUXDB_DATABASE created."
+    fi

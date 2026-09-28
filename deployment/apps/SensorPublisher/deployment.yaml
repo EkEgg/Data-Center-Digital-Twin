@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sensor-publisher--configmap
+  labels:
+    component: sensor-publisher
+data:
+  MQTT_PUBLISHER_BROKER_URL: mosquitto
+  MQTT_PUBLISHER_BROKER_PORT: "1883"
+  MQTT_PUBLISHER_BROKER_PROTOCOL: tcp
+  MQTT_CLIENT_ID: client-0
+  MQTT_TOPIC: test
+  READING_VALUE_GENERATION_STRATEGY: sine-sampling
+  READING_VALUE_GENERATION_TIME_MULTIPLIER: "1"
+  READING_VALUE_GENERATION_TIME_OFFSET: "1"
+  READING_VALUE_GENERATION_SINE_MULTIPLIER: "1"
+  READING_VALUE_GENERATION_SINE_OFFSET: "1"
+  READING_OUTSOURCING_WORKER_RATE: "500"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensor-publisher--deployment
+  labels:
+    component: sensor-publisher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: sensor-publisher
+  template:
+    metadata:
+      labels:
+        component: sensor-publisher
+    spec:
+      containers:
+        - name: api
+          image: localhost:5000/sensor-publisher:latest
+          envFrom:
+            - configMapRef:
+                name: sensor-publisher--configmap
+          resources:
+            requests:
+              memory: 200Mi
+              cpu: 100m
+            limits:
+              memory: 250Mi

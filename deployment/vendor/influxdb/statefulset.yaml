@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: influxdb--configmap
+data:
+  INFLUXDB3_OBJECT_STORE: file
+  INFLUXDB3_DATA_DIR: /influxdb/data
+  INFLUXDB3_PLUGIN_DIR: /influxdb/plugins
+  INFLUXDB3_WITHOUT_AUTH: "true"
+  INFLUXDB3_HTTP_BIND_ADDR: 0.0.0.0:8181
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: influxdb--statefulset
+  labels:
+    component: influxdb
+spec:
+  serviceName: influxdb
+  replicas: 1
+  selector:
+    matchLabels:
+      component: influxdb
+  template:
+    metadata:
+      labels:
+        component: influxdb
+    spec:
+      containers:
+        - name: influxdb
+          image: influxdb:3.11.5-core
+          envFrom:
+            - configMapRef:
+                name: influxdb--configmap
+          env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: INFLUXDB3_NODE_ID
+              value: $(_POD_NAME)
+          ports:
+            - name: http
+              containerPort: 8181
+          volumeMounts:
+            - name: data
+              mountPath: /influxdb/data
+            - name: plugins
+              mountPath: /influxdb/plugins
+          resources:
+            requests:
+              memory: 320Mi
+              cpu: 100m
+            limits:
+              memory: 250Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          component: influxdb
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+    - metadata:
+        name: plugins
+        labels:
+          component: influxdb
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Mi

@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: influxdb-ui
+  labels:
+    component: influxdb-ui
+spec:
+  clusterIP: None
+  selector:
+    component: influxdb-ui
+  ports:
+    - name: http
+      targetPort: http
+      port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: influxdb-ui--nodeport
+  labels:
+    component: influxdb-ui
+spec:
+  type: NodePort
+  selector:
+    component: influxdb-ui
+  ports:
+    - name: http
+      port: 8080
+      nodePort: 30003
