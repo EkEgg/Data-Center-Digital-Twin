@@ -40,10 +40,10 @@ spec:
               mountPath: /mosquitto/data
           resources:
             requests:
-              memory: 320Mi
+              memory: 50Mi
               cpu: 100m
             limits:
-              memory: 250Mi
+              memory: 70Mi
       volumes:
         - name: config
           configMap:

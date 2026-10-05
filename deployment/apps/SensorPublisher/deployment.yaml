@@ -6,7 +6,7 @@ metadata:
     component: sensor-publisher
 data:
   MQTT_PUBLISHER_BROKER: tcp://mosquitto:1883
-  MQTT_PUBLISHER_CLIENT_ID: client-0
+  MQTT_PUBLISHER_CLIENT_ID: sensor-publisher-0
   MQTT_PUBLISHER_TOPIC: sensors/humidity/location-0
   MQTT_PUBLISHER_QOS: "0"
   READING_VALUE_GENERATION_STRATEGY: sine-sampling
@@ -38,9 +38,3 @@ spec:
           envFrom:
             - configMapRef:
                 name: sensor-publisher--configmap
-          resources:
-            requests:
-              memory: 200Mi
-              cpu: 100m
-            limits:
-              memory: 250Mi
