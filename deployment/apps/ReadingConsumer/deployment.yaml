@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reading-consumer--configmap
+  labels:
+    component: reading-consumer
+data:
+  INFLUXDB_HOST: http://influxdb:8181
+  INFLUXDB_DATABASE: dcdt
+  MQTT_CONSUMER_BROKER: tcp://mosquitto:1883
+  MQTT_CONSUMER_CLIENT_ID: reading-consumer-0
+  MQTT_CONSUMER_TOPIC_FILTER: sensors/+/#
+  MQTT_CONSUMER_QOS: "0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reading-consumer--deployment
+  labels:
+    component: reading-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: reading-consumer
+  template:
+    metadata:
+      labels:
+        component: reading-consumer
+    spec:
+      containers:
+        - name: api
+          image: localhost:5000/reading-consumer:latest
+          envFrom:
+            - configMapRef:
+                name: reading-consumer--configmap

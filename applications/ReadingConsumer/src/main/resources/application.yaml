@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: ReadingConsumer
+influxdb:
+  host: ${INFLUXDB_HOST}
+  database: ${INFLUXDB_DATABASE}
+mqtt-consumer:
+  broker: ${MQTT_CONSUMER_BROKER}
+  client-id: ${MQTT_CONSUMER_CLIENT_ID}
+  topic-filter: ${MQTT_CONSUMER_TOPIC_FILTER}
+  qos: ${MQTT_CONSUMER_QOS}
