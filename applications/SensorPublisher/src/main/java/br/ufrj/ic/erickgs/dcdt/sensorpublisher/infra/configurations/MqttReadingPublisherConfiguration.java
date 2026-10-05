@@ -1,7 +1,6 @@
 package br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.configurations;
 
 import br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.publishers.MqttReadingPublisherImpl;
-import br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.wrappers.MqttClientReadyCheckWrapper;
 import org.eclipse.paho.mqttv5.client.MqttClient;
 import org.eclipse.paho.mqttv5.client.MqttConnectionOptions;
 import org.eclipse.paho.mqttv5.client.MqttConnectionOptionsBuilder;
@@ -36,16 +35,11 @@ public class MqttReadingPublisherConfiguration {
                 .build();
     }
 
-    public MqttClientReadyCheckWrapper makeMqttClientReadyCheckWrapper() throws MqttException {
-        return new MqttClientReadyCheckWrapper(
-                makeMqttClient(),
-                makeMqttConnectionOptions()
-        );
-    }
-
     @Bean
     public MqttReadingPublisherImpl makeMqttReadingPublisherImpl() throws MqttException {
-        MqttClientReadyCheckWrapper mqttClientWrapper = makeMqttClientReadyCheckWrapper();
-        return new MqttReadingPublisherImpl(mqttClientWrapper, topic, qualityOfService);
+        MqttClient client = makeMqttClient();
+        MqttConnectionOptions options = makeMqttConnectionOptions();
+        client.connect(options);
+        return new MqttReadingPublisherImpl(client, topic, qualityOfService);
     }
 }

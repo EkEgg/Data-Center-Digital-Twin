@@ -2,7 +2,6 @@ package br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.publishers;
 
 import br.ufrj.ic.erickgs.dcdt.sensorpublisher.application.interfaces.ReadingPublisher;
 import br.ufrj.ic.erickgs.dcdt.sensorpublisher.domain.dto.Reading;
-import br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.wrappers.MqttClientReadyCheckWrapper;
 import org.eclipse.paho.mqttv5.client.MqttClient;
 import org.eclipse.paho.mqttv5.common.MqttException;
 import org.eclipse.paho.mqttv5.common.MqttMessage;
@@ -14,16 +13,16 @@ import java.nio.charset.StandardCharsets;
 
 public class MqttReadingPublisherImpl implements ReadingPublisher, AutoCloseable {
 
-    private final MqttClientReadyCheckWrapper mqttClientWrapper;
+    private final MqttClient mqttClient;
     private final String mqttTopic;
     private final int qualityOfService;
 
     public MqttReadingPublisherImpl(
-            MqttClientReadyCheckWrapper mqttClientWrapper,
+            MqttClient mqttClient,
             String mqttTopic,
             int qualityOfService
     ) {
-        this.mqttClientWrapper = mqttClientWrapper;
+        this.mqttClient = mqttClient;
         this.mqttTopic = mqttTopic;
         this.qualityOfService = qualityOfService;
     }
@@ -31,8 +30,6 @@ public class MqttReadingPublisherImpl implements ReadingPublisher, AutoCloseable
     @Override
     public void publish(Reading reading) {
         try {
-            MqttClient mqttClient = mqttClientWrapper.getReady();
-
             JsonMapper mapper = new JsonMapper();
             String readingJson = mapper.writeValueAsString(reading);
 
@@ -52,6 +49,7 @@ public class MqttReadingPublisherImpl implements ReadingPublisher, AutoCloseable
 
     @Override
     public void close() throws Exception {
-        mqttClientWrapper.close();
+        mqttClient.disconnect();
+        mqttClient.close();
     }
 }
