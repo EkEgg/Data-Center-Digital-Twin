@@ -18,7 +18,11 @@ public class MqttReadingPublisherImpl implements ReadingPublisher, AutoCloseable
     private final String mqttTopic;
     private final int qualityOfService;
 
-    public MqttReadingPublisherImpl(MqttClientReadyCheckWrapper mqttClientWrapper, String mqttTopic, int qualityOfService) {
+    public MqttReadingPublisherImpl(
+            MqttClientReadyCheckWrapper mqttClientWrapper,
+            String mqttTopic,
+            int qualityOfService
+    ) {
         this.mqttClientWrapper = mqttClientWrapper;
         this.mqttTopic = mqttTopic;
         this.qualityOfService = qualityOfService;

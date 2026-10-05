@@ -1,8 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.sensorpublisher.domain.dto;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 
 public record Reading (
-        ZonedDateTime time,
+        Instant time,
         double value
 ) { }

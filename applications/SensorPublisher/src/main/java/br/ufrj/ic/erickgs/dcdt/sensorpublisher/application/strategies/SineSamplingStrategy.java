@@ -4,8 +4,7 @@ import br.ufrj.ic.erickgs.dcdt.sensorpublisher.application.interfaces.ReadingVal
 import br.ufrj.ic.erickgs.dcdt.sensorpublisher.domain.dto.Reading;
 
 import java.time.Duration;
-import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
+import java.time.Instant;
 
 public class SineSamplingStrategy implements ReadingValueGenerationStrategy {
 
@@ -15,10 +14,7 @@ public class SineSamplingStrategy implements ReadingValueGenerationStrategy {
     private final double sineMultiplier;
     private final double sineOffset;
 
-    private static final LocalDateTime TIME_ORIGIN = LocalDateTime.of(
-            2000, 1, 1,
-            0, 0, 0, 0
-    );
+    private static final Instant TIME_ORIGIN = Instant.ofEpochMilli(0);
 
     public SineSamplingStrategy(
             double timeMultiplier,
@@ -40,13 +36,9 @@ public class SineSamplingStrategy implements ReadingValueGenerationStrategy {
 
     @Override
     public Reading generate() {
-
-        ZonedDateTime time = ZonedDateTime.now();
-        LocalDateTime localTime = time.toLocalDateTime();
-
-        long milliseconds = Duration.between(TIME_ORIGIN, localTime).toMillis();
+        Instant time = Instant.now();
+        long milliseconds = Duration.between(TIME_ORIGIN, time).toMillis();
         double value = sample(milliseconds);
-
         return new Reading(time, value);
     }
 }

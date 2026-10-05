@@ -14,14 +14,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class MqttReadingPublisherConfiguration {
 
-    @Value("${mqtt-publisher.broker.host}")
-    private String brokerHost;
-
-    @Value("${mqtt-publisher.broker.port}")
-    private int brokerPort;
-
-    @Value("${mqtt-publisher.broker.protocol}")
-    private String brokerProtocol;
+    @Value("${mqtt-publisher.broker}")
+    private String broker;
 
     @Value("${mqtt-publisher.client-id}")
     private String clientId;
@@ -33,8 +27,7 @@ public class MqttReadingPublisherConfiguration {
     private int qualityOfService;
 
     private MqttClient makeMqttClient() throws MqttException {
-        String serverUri = brokerProtocol + "://" + brokerHost + ":" + brokerPort;
-        return new MqttClient(serverUri, clientId, new MemoryPersistence());
+        return new MqttClient(broker, clientId, new MemoryPersistence());
     }
 
     private MqttConnectionOptions makeMqttConnectionOptions() {

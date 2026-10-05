@@ -1,6 +1,6 @@
 package br.ufrj.ic.erickgs.dcdt.sensorpublisher.infra.workers;
 
-import br.ufrj.ic.erickgs.dcdt.sensorpublisher.application.applications.ReadingApplication;
+import br.ufrj.ic.erickgs.dcdt.sensorpublisher.application.interfaces.ReadingApplication;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
