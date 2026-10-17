@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: localhost:5000/reading-consumer:latest
+          image: registry.local/reading-consumer:latest
           envFrom:
             - configMapRef:
                 name: reading-consumer--configmap

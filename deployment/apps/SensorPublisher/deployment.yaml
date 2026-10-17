@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: localhost:5000/sensor-publisher:latest
+          image: registry.local/sensor-publisher:latest
           envFrom:
             - configMapRef:
                 name: sensor-publisher--configmap
