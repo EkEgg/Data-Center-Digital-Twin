@@ -1,9 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.configurations;
 
-import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.handlers.MqttMessageHandler;
-import org.eclipse.paho.mqttv5.client.MqttClient;
-import org.eclipse.paho.mqttv5.client.MqttConnectionOptions;
-import org.eclipse.paho.mqttv5.client.MqttConnectionOptionsBuilder;
+import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.callbacks.MqttConsumerCallback;
+import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.handlers.MqttConsumerMessageHandler;
+import org.eclipse.paho.mqttv5.client.*;
 import org.eclipse.paho.mqttv5.client.persist.MemoryPersistence;
 import org.eclipse.paho.mqttv5.common.MqttException;
 import org.eclipse.paho.mqttv5.common.MqttSubscription;
@@ -34,6 +33,7 @@ public class MqttConsumerConfiguration {
     private MqttConnectionOptions makeMqttConnectionOptions() {
         return new MqttConnectionOptionsBuilder()
                 .automaticReconnect(true)
+                .cleanStart(true)
                 .build();
     }
 
@@ -49,11 +49,14 @@ public class MqttConsumerConfiguration {
 
         MqttClient client = makeBaseMqttClient();
         MqttConnectionOptions options = makeMqttConnectionOptions();
-        MqttSubscription[] subscription = { makeMqttSubscription() };
-        MqttMessageHandler[] messageHandler = { context.getBean(MqttMessageHandler.class) };
+
+        MqttSubscription subscription = makeMqttSubscription();
+        MqttConsumerMessageHandler messageHandler = context.getBean(MqttConsumerMessageHandler.class);
+
+        MqttCallback callback = new MqttConsumerCallback(client, subscription, messageHandler);
+        client.setCallback(callback);
 
         client.connect(options);
-        client.subscribe(subscription, messageHandler);
         return client;
     }
 }

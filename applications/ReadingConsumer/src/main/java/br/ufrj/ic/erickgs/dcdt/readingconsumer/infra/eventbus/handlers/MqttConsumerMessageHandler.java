@@ -12,11 +12,11 @@ import tools.jackson.databind.json.JsonMapper;
 import java.nio.charset.StandardCharsets;
 
 @Component
-public class MqttMessageHandler implements IMqttMessageListener {
+public class MqttConsumerMessageHandler implements IMqttMessageListener {
 
     private final ReadingDomainService readingDomainService;
 
-    public MqttMessageHandler(ReadingDomainService readingDomainService) {
+    public MqttConsumerMessageHandler(ReadingDomainService readingDomainService) {
         this.readingDomainService = readingDomainService;
     }
 
