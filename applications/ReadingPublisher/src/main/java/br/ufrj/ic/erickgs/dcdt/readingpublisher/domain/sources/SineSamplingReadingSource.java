@@ -7,7 +7,7 @@ import java.time.Instant;
 
 public class SineSamplingReadingSource implements ReadingSource {
 
-    private final String origin;
+    private final String sensor;
     private final String measurement;
 
     private final double timeMultiplier;
@@ -17,14 +17,14 @@ public class SineSamplingReadingSource implements ReadingSource {
     private final double sineOffset;
 
     public SineSamplingReadingSource(
-            String origin,
+            String sensor,
             String measurement,
             double timeMultiplier,
             double timeOffset,
             double sineMultiplier,
             double sineOffset
     ) {
-        this.origin = origin;
+        this.sensor = sensor;
         this.measurement = measurement;
         this.timeMultiplier = timeMultiplier;
         this.timeOffset = timeOffset;
@@ -43,6 +43,6 @@ public class SineSamplingReadingSource implements ReadingSource {
         Instant time = Instant.now();
         long milliseconds = time.toEpochMilli();
         double value = sample(milliseconds);
-        return new Reading(measurement, origin, time, value);
+        return new Reading(measurement, sensor, time, value);
     }
 }

@@ -4,7 +4,7 @@ import java.time.Instant;
 
 public record Reading (
         String measurement,
-        String origin,
+        String sensor,
         Instant time,
         double value
 ) { }

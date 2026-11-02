@@ -1,15 +1,15 @@
 ---
 type: sine-sampling
-origin: sine-0
 measurement: humidity
+sensor: sine-0
 time-multiplier: 1
 time-offset: 0
 sine-multiplier: 1
 sine-offset: 0
 ---
 type: sine-sampling
-origin: sine-1
 measurement: humidity
+sensor: sine-1
 time-multiplier: 1
 time-offset: 0
 sine-multiplier: 2

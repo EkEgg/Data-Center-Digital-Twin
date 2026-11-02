@@ -6,7 +6,7 @@ import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.eventbus.dtos.MqttReadingM
 public final class MqttMappings {
 
     public static String toTopic(String prefixTopic, Reading reading) {
-        return prefixTopic + "/" + reading.measurement() + "/" + reading.origin();
+        return prefixTopic + "/" + reading.measurement() + "/" + reading.sensor();
     }
 
     public static MqttReadingMessage toMqttReadingMessage(Reading reading) {

@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.task.AsyncTaskExecutor;
 import org.springframework.core.task.SimpleAsyncTaskExecutor;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -42,9 +41,9 @@ public class ReadingPublicationServiceImpl implements ReadingPublicationService 
         readingPublisher.publish(reading);
 
         logger.info(
-                "Published reading. Measurement: {}. Origin: {}. Time: {}.",
+                "Published reading. Measurement: {}. Sensor: {}. Time: {}.",
                 reading.measurement(),
-                reading.origin(),
+                reading.sensor(),
                 reading.time()
         );
     }
