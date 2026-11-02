@@ -1,5 +1,6 @@
 package br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.configurations;
 
+import br.ufrj.ic.erickgs.dcdt.readingconsumer.application.interfaces.ReadingApplication;
 import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.callbacks.MqttConsumerCallback;
 import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.handlers.MqttConsumerMessageHandler;
 import org.eclipse.paho.mqttv5.client.*;
@@ -20,8 +21,8 @@ public class MqttConsumerConfiguration {
     @Value("${mqtt-consumer.client-id}")
     private String clientId;
 
-    @Value("${mqtt-consumer.topic-filter}")
-    private String topicFilter;
+    @Value("${mqtt-consumer.prefix-topic}")
+    private String prefixTopic;
 
     @Value("${mqtt-consumer.qos}")
     private int qualityOfService;
@@ -38,9 +39,18 @@ public class MqttConsumerConfiguration {
     }
 
     private MqttSubscription makeMqttSubscription() {
+        String topicFilter = prefixTopic + "/+/#";
         return new MqttSubscription(
                 topicFilter,
                 qualityOfService
+        );
+    }
+
+    @Bean
+    public MqttConsumerMessageHandler makeMqttConsumerMessageHandler(ApplicationContext context) {
+        return new MqttConsumerMessageHandler(
+                context.getBean(ReadingApplication.class),
+                prefixTopic
         );
     }
 

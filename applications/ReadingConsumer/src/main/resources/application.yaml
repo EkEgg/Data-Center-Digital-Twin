@@ -7,5 +7,5 @@ influxdb:
 mqtt-consumer:
   broker: ${MQTT_CONSUMER_BROKER}
   client-id: ${MQTT_CONSUMER_CLIENT_ID}
-  topic-filter: ${MQTT_CONSUMER_TOPIC_FILTER}
+  prefix-topic: ${MQTT_CONSUMER_PREFIX_TOPIC}
   qos: ${MQTT_CONSUMER_QOS}

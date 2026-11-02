@@ -7,8 +7,8 @@ import com.influxdb.v3.client.Point;
 public final class InfluxDbMappings {
 
     public static Point toPoint(Reading reading) {
-        return Point.measurement(reading.measurement().id())
-                .setTag(InfluxDbConstants.READING_ORIGIN_TAG, reading.origin().id())
+        return Point.measurement(reading.measurement())
+                .setTag(InfluxDbConstants.READING_ORIGIN_TAG, reading.origin())
                 .setField(InfluxDbConstants.READING_VALUE_FIELD, reading.value())
                 .setTimestamp(reading.time());
     }

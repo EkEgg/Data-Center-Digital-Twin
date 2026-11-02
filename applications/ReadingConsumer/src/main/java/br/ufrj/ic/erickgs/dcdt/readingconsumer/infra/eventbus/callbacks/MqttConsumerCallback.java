@@ -36,12 +36,13 @@ public class MqttConsumerCallback implements MqttCallback {
     @Override
     public void disconnected(MqttDisconnectResponse disconnectResponse) {
         logger.error(
-                "MQTT client disconnected with return code {} {}",
+                "MQTT client disconnected with return code {} and reason: {}",
                 disconnectResponse.getReturnCode(),
-                disconnectResponse.getReasonString() == null
-                        ? "with reason: " + disconnectResponse.getReasonString()
-                        : "with no specified reason."
+                disconnectResponse.getReasonString()
         );
+        if (disconnectResponse.getException() != null) {
+            logger.error("An exception has occurred.", disconnectResponse.getException());
+        }
     }
 
     @Override
@@ -58,13 +59,20 @@ public class MqttConsumerCallback implements MqttCallback {
 
         try {
             client.subscribe(subscriptions, handlers);
+            logger.info(
+                    "MQTT client subscribed to topic {} with QoS {}.",
+                    subscription.getTopic(),
+                    subscription.getQos()
+            );
         } catch (MqttException e) {
-            throw new IllegalStateException(e);
+            throw new IllegalStateException(e.getMessage(), e);
         }
     }
 
     @Override
-    public void mqttErrorOccurred(MqttException exception) { }
+    public void mqttErrorOccurred(MqttException exception) {
+        logger.error("An MQTT Exception occurred.", exception);
+    }
 
     @Override
     public void messageArrived(String topic, MqttMessage message) { }

@@ -22,8 +22,8 @@ public class ReadingPersistentStorageServiceServiceImpl implements ReadingPersis
 
         logger.info(
                 "Storing reading. Measurement: {}. Origin: {}. Time: {}.",
-                reading.measurement().id(),
-                reading.origin().id(),
+                reading.measurement(),
+                reading.origin(),
                 reading.time()
         );
 

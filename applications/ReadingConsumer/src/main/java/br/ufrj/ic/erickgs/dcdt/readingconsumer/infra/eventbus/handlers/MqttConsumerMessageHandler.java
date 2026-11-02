@@ -1,23 +1,23 @@
 package br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.handlers;
 
+import br.ufrj.ic.erickgs.dcdt.readingconsumer.application.interfaces.ReadingApplication;
 import br.ufrj.ic.erickgs.dcdt.readingconsumer.domain.dtos.Reading;
-import br.ufrj.ic.erickgs.dcdt.readingconsumer.domain.services.ReadingDomainService;
 import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.dtos.MqttReadingMessage;
 import br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.mappings.MqttMappings;
 import org.eclipse.paho.mqttv5.client.IMqttMessageListener;
 import org.eclipse.paho.mqttv5.common.MqttMessage;
-import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.nio.charset.StandardCharsets;
 
-@Component
 public class MqttConsumerMessageHandler implements IMqttMessageListener {
 
-    private final ReadingDomainService readingDomainService;
+    private final ReadingApplication readingApplication;
+    private final String prefixTopic;
 
-    public MqttConsumerMessageHandler(ReadingDomainService readingDomainService) {
-        this.readingDomainService = readingDomainService;
+    public MqttConsumerMessageHandler(ReadingApplication readingApplication, String prefixTopic) {
+        this.readingApplication = readingApplication;
+        this.prefixTopic = prefixTopic;
     }
 
     @Override
@@ -28,7 +28,7 @@ public class MqttConsumerMessageHandler implements IMqttMessageListener {
         JsonMapper jsonMapper = new JsonMapper();
         MqttReadingMessage readingMessage = jsonMapper.readValue(messageString, MqttReadingMessage.class);
 
-        Reading reading = MqttMappings.toReading(topic, readingMessage);
-        readingDomainService.store(reading);
+        Reading reading = MqttMappings.toReading(prefixTopic, topic, readingMessage);
+        readingApplication.store(reading);
     }
 }

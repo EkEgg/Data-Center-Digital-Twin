@@ -1,8 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.readingconsumer.infra.eventbus.dtos;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 
 public record MqttReadingMessage (
-    ZonedDateTime time,
+    Instant time,
     double value
 ) { }
