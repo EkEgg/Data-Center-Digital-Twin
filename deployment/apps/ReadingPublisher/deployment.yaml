@@ -92,6 +92,13 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /reading-publisher/config
+          resources:
+            requests:
+              memory: 800Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: "1"
       volumes:
         - name: config
           configMap:

@@ -40,3 +40,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: reading-consumer--configmap
+          resources:
+            requests:
+              memory: 800Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: "1"
