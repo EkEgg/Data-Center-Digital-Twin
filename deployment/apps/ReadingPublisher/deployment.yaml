@@ -7,7 +7,6 @@ metadata:
 data:
   READING_SOURCES_FILE_PATH: /reading-publisher/config/reading-sources.yaml
   MQTT_PUBLISHER_BROKER: tcp://mosquitto:1883
-  MQTT_PUBLISHER_CLIENT_ID: client-0
   MQTT_PUBLISHER_QOS: "0"
   MQTT_PREFIX_TOPIC: sensors
   READING_PUBLISHER_WORKER_RATE: "5000"
@@ -80,6 +79,13 @@ spec:
       containers:
         - name: api
           image: registry.local/reading-publisher:latest
+          env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: MQTT_PUBLISHER_CLIENT_ID
+              value: $(_POD_NAME)
           envFrom:
             - configMapRef:
                 name: reading-publisher--configmap--env

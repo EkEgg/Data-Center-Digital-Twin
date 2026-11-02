@@ -8,7 +8,6 @@ data:
   INFLUXDB_HOST: http://influxdb:8181
   INFLUXDB_DATABASE: dcdt
   MQTT_CONSUMER_BROKER: tcp://mosquitto:1883
-  MQTT_CONSUMER_CLIENT_ID: reading-consumer-0
   MQTT_CONSUMER_PREFIX_TOPIC: sensors
   MQTT_CONSUMER_QOS: "0"
 ---
@@ -31,6 +30,13 @@ spec:
       containers:
         - name: api
           image: registry.local/reading-consumer:latest
+          env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: MQTT_CONSUMER_CLIENT_ID
+              value: $(_POD_NAME)
           envFrom:
             - configMapRef:
                 name: reading-consumer--configmap
