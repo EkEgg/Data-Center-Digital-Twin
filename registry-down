@@ -1,2 +1,2 @@
 #!/bin/sh
-docker kill registry
+docker rm registry
