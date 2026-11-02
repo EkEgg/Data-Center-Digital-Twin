@@ -7,6 +7,7 @@ import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.task.AsyncTaskExecutor;
+import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 
@@ -26,8 +27,8 @@ public class ReadingPublicationServiceImpl implements ReadingPublicationService 
 
         this.readingPublisher = readingPublisher;
 
-        ThreadPoolTaskExecutor threadPoolExecutor = new ThreadPoolTaskExecutor();
-        threadPoolExecutor.initialize();
+        SimpleAsyncTaskExecutor threadPoolExecutor = new SimpleAsyncTaskExecutor();
+        threadPoolExecutor.setVirtualThreads(true);
         this.taskExecutor = threadPoolExecutor;
     }
 
