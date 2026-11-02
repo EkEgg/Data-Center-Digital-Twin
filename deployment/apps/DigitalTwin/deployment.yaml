@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digital-twin--configmap
+  labels:
+    component: digital-twin
+data:
+  INFLUXDB_HOST: http://influxdb:8181
+  INFLUXDB_DATABASE: dcdt
+  SITE_MAINTENANCE_WORKER_RATE: "2000"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-twin--deployment
+  labels:
+    component: digital-twin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: digital-twin
+  template:
+    metadata:
+      labels:
+        component: digital-twin
+    spec:
+      containers:
+        - name: api
+          image: registry.local/digital-twin:latest
+          env:
+            - name: LOGGING_LEVEL_IO_NETTY_UTIL_INTERNAL
+              value: "DEBUG"
+            - name: JAVA_TOOL_OPTIONS
+              value: "--add-opens=java.base/java.nio=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Dio.netty.tryReflectionSetAccessible=true -XX:MaxDirectMemorySize=128M"
+          envFrom:
+            - configMapRef:
+                name: digital-twin--configmap
+          resources:
+            requests:
+              memory: 800Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: "1"
