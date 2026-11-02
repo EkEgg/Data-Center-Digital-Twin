@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: ReadingPublisher
+reading-sources:
+  file-path: ${READING_SOURCES_FILE_PATH}
+mqtt-publisher:
+  broker: ${MQTT_PUBLISHER_BROKER}
+  client-id: ${MQTT_PUBLISHER_CLIENT_ID}
+  qos: ${MQTT_PUBLISHER_QOS}
+  prefix-topic: ${MQTT_PREFIX_TOPIC}
+reading-publisher-worker:
+  rate: ${READING_PUBLISHER_WORKER_RATE}

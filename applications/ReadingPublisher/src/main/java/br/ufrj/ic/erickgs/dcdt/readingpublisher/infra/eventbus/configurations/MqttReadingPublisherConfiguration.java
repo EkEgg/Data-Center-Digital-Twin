@@ -1,0 +1,45 @@
+package br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.eventbus.configurations;
+
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.eventbus.publishers.MqttReadingPublisherImpl;
+import org.eclipse.paho.mqttv5.client.MqttClient;
+import org.eclipse.paho.mqttv5.client.MqttConnectionOptions;
+import org.eclipse.paho.mqttv5.client.MqttConnectionOptionsBuilder;
+import org.eclipse.paho.mqttv5.client.persist.MemoryPersistence;
+import org.eclipse.paho.mqttv5.common.MqttException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MqttReadingPublisherConfiguration {
+
+    @Value("${mqtt-publisher.broker}")
+    private String broker;
+
+    @Value("${mqtt-publisher.client-id}")
+    private String clientId;
+
+    @Value("${mqtt-publisher.prefix-topic}")
+    private String prefixTopic;
+
+    @Value("${mqtt-publisher.qos}")
+    private int qualityOfService;
+
+    private MqttClient makeMqttClient() throws MqttException {
+        return new MqttClient(broker, clientId, new MemoryPersistence());
+    }
+
+    private MqttConnectionOptions makeMqttConnectionOptions() {
+        return new MqttConnectionOptionsBuilder()
+                .automaticReconnect(true)
+                .build();
+    }
+
+    @Bean
+    public MqttReadingPublisherImpl makeMqttReadingPublisherImpl() throws MqttException {
+        MqttClient client = makeMqttClient();
+        MqttConnectionOptions options = makeMqttConnectionOptions();
+        client.connect(options);
+        return new MqttReadingPublisherImpl(client, prefixTopic, qualityOfService);
+    }
+}
