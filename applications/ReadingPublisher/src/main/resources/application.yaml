@@ -3,6 +3,8 @@ spring:
     name: ReadingPublisher
 reading-sources:
   file-path: ${READING_SOURCES_FILE_PATH}
+sensor-states:
+  file-path: ${SENSOR_STATES_FILE_PATH}
 mqtt-publisher:
   broker: ${MQTT_PUBLISHER_BROKER}
   client-id: ${MQTT_PUBLISHER_CLIENT_ID}

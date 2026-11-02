@@ -1,4 +1,4 @@
-package br.ufrj.ic.erickgs.dcdt.readingpublisher.application.sources;
+package br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.sources;
 
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Reading;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;

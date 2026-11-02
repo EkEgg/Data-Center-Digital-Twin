@@ -33,8 +33,14 @@ public class ReadingPublicationServiceImpl implements ReadingPublicationService 
     }
 
     private void publishFromSource(ReadingSource readingSource) {
+
         Reading reading = readingSource.generateReading();
+        if (reading == null) {
+            return;
+        }
+
         readingPublisher.publish(reading);
+
         logger.info(
                 "Published reading. Measurement: {}. Origin: {}. Time: {}.",
                 reading.measurement(),

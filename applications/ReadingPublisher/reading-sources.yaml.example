@@ -15,10 +15,11 @@ time-offset: 0
 sine-multiplier: 2
 sine-offset: 0
 ---
-type: sine-sampling
-origin: sine-2
-measurement: humidity
-time-multiplier: 1
-time-offset: 0
-sine-multiplier: 1
-sine-offset: 10
+type: sensor-state
+measurement: temperature
+sensor: state-0
+---
+type: sensor-state
+measurement: temperature
+sensor: state-1
+

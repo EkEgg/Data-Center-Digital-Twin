@@ -1,6 +1,7 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.configurations;
 
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.sources.SineSamplingReadingSource;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.sources.SensorStateReadingSource;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.sources.SineSamplingReadingSource;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.registrars.ReadingSourcesBeanRegistrar;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
@@ -20,7 +21,8 @@ public class ReadingSourcesConfiguration {
 
     @JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include= JsonTypeInfo.As.PROPERTY, property="type")
     @JsonSubTypes({
-            @JsonSubTypes.Type(value=SineSamplingReadingSource.class, name="sine-sampling")
+            @JsonSubTypes.Type(value=SineSamplingReadingSource.class, name="sine-sampling"),
+            @JsonSubTypes.Type(value=SensorStateReadingSource.class, name="sensor-state")
     })
     private interface ReadingSourceMixin {}
 
