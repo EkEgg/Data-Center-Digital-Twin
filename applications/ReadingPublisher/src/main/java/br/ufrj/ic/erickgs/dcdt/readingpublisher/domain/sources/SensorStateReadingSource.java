@@ -11,12 +11,12 @@ public class SensorStateReadingSource implements ReadingSource {
     private final SensorStateService sensorStateService;
 
     public SensorStateReadingSource(
-            String sensor,
             String measurement,
+            String sensor,
             SensorStateService sensorStateService
     ) {
-        this.sensor = sensor;
         this.measurement = measurement;
+        this.sensor = sensor;
         this.sensorStateService = sensorStateService;
     }
 

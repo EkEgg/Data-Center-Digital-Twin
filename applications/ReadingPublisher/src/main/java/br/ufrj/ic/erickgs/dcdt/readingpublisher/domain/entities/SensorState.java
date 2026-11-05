@@ -106,15 +106,15 @@ public class SensorState {
 
         lastOffered = Instant.now();
 
-        if (isInvalid()) {
-            addForValidation(sample);
-            return;
-        }
-
         if (sample < minValueForAcceptance) {
             return;
         }
         if (sample > maxValueForAcceptance) {
+            return;
+        }
+
+        if (isInvalid()) {
+            addForValidation(sample);
             return;
         }
 
@@ -147,6 +147,11 @@ public class SensorState {
     }
 
     public Reading reading() {
+
+        if (isInvalid()) {
+            return null;
+        }
+
         return new Reading(
                 measurement,
                 sensor,

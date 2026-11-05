@@ -1,6 +1,8 @@
 spring:
   application:
     name: ReadingPublisher
+server:
+  port: ${WEB_SERVER_PORT}
 reading-sources:
   file-path: ${READING_SOURCES_FILE_PATH}
 sensor-states:

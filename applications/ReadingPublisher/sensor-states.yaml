@@ -1,40 +1,40 @@
 ---
 measurement: temperature
 sensor: aisle01/rack01
-minValueForAcceptance: 0.0
-maxValueForAcceptance: 100.0
-minDifferenceForAcceptance: 0.01
-maxDifferenceForAcceptance: 5.0
-minSamplesForValidation: 10
+min-value-for-acceptance: 0.0
+max-value-for-acceptance: 100.0
+min-difference-for-acceptance: 0.01
+max-difference-for-acceptance: 5.0
+min-samples-for-validation: 1
 ---
 measurement: temperature
 sensor: aisle01/rack02
-minValueForAcceptance: 0.0
-maxValueForAcceptance: 100.0
-minDifferenceForAcceptance: 0.01
-maxDifferenceForAcceptance: 5.0
-minSamplesForValidation: 10
+min-value-for-acceptance: 0.0
+max-value-for-acceptance: 100.0
+min-difference-for-acceptance: 0.01
+max-difference-for-acceptance: 5.0
+min-samples-for-validation: 1
 ---
 measurement: temperature
 sensor: aisle01/rack03
-minValueForAcceptance: 0.0
-maxValueForAcceptance: 100.0
-minDifferenceForAcceptance: 0.01
-maxDifferenceForAcceptance: 5.0
-minSamplesForValidation: 10
+min-value-for-acceptance: 0.0
+max-value-for-acceptance: 100.0
+min-difference-for-acceptance: 0.01
+max-difference-for-acceptance: 5.0
+min-samples-for-validation: 1
 ---
 measurement: temperature
 sensor: aisle01/rack04
-minValueForAcceptance: 0.0
-maxValueForAcceptance: 100.0
-minDifferenceForAcceptance: 0.01
-maxDifferenceForAcceptance: 5.0
-minSamplesForValidation: 10
+min-value-for-acceptance: 0.0
+max-value-for-acceptance: 100.0
+min-difference-for-acceptance: 0.01
+max-difference-for-acceptance: 5.0
+min-samples-for-validation: 1
 ---
 measurement: temperature
 sensor: aisle01/rack05
-minValueForAcceptance: 0.0
-maxValueForAcceptance: 100.0
-minDifferenceForAcceptance: 0.01
-maxDifferenceForAcceptance: 5.0
-minSamplesForValidation: 10
+min-value-for-acceptance: 0.0
+max-value-for-acceptance: 100.0
+min-difference-for-acceptance: 0.01
+max-difference-for-acceptance: 5.0
+min-samples-for-validation: 5

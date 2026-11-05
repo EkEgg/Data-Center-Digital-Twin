@@ -1,8 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.configurations;
 
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.sources.SensorStateReadingSource;
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.sources.SineSamplingReadingSource;
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.dtos.ReadingSourceDto;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.dtos.SensorStateReadingSourceDto;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.dtos.SineSamplingReadingSourceDto;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.initialization.registrars.ReadingSourcesBeanRegistrar;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -21,21 +21,21 @@ public class ReadingSourcesConfiguration {
 
     @JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include= JsonTypeInfo.As.PROPERTY, property="type")
     @JsonSubTypes({
-            @JsonSubTypes.Type(value=SineSamplingReadingSource.class, name="sine-sampling"),
-            @JsonSubTypes.Type(value=SensorStateReadingSource.class, name="sensor-state")
+            @JsonSubTypes.Type(value=SineSamplingReadingSourceDto.class, name="sine-sampling"),
+            @JsonSubTypes.Type(value=SensorStateReadingSourceDto.class, name="sensor-state")
     })
-    private interface ReadingSourceMixin {}
+    private interface ReadingSourceDtoMixin {}
 
-    private static Collection<ReadingSource> readReadingSources(File file) {
+    private static Collection<ReadingSourceDto> readReadingSources(File file) {
 
         ObjectMapper mapper = YAMLMapper.builder()
-                .addMixIn(ReadingSource.class, ReadingSourceMixin.class)
+                .addMixIn(ReadingSourceDto.class, ReadingSourceDtoMixin.class)
                 .propertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE)
                 .build();
 
-        ObjectReader reader = mapper.readerFor(ReadingSource.class);
+        ObjectReader reader = mapper.readerFor(ReadingSourceDto.class);
 
-        try (MappingIterator<ReadingSource> sourceIterator = reader.readValues(file)) {
+        try (MappingIterator<ReadingSourceDto> sourceIterator = reader.readValues(file)) {
             return sourceIterator.readAll();
         }
     }
@@ -48,7 +48,7 @@ public class ReadingSourcesConfiguration {
                 .get();
         File file = new File(filePath);
 
-        Collection<ReadingSource> readingSources = readReadingSources(file);
+        Collection<ReadingSourceDto> readingSources = readReadingSources(file);
         return new ReadingSourcesBeanRegistrar(readingSources);
     }
 }
