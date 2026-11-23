@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ActionConsumer
+mqtt-consumer:
+  broker: ${MQTT_CONSUMER_BROKER}
+  client-id: ${MQTT_CONSUMER_CLIENT_ID}
+  prefix-topic: ${MQTT_CONSUMER_PREFIX_TOPIC}
+  qos: ${MQTT_CONSUMER_QOS}
