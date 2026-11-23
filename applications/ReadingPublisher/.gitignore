@@ -4,8 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .env
-reading-sources.yaml
-sensor-states.yaml
+sensor-states.json
 
 ### STS ###
 .apt_generated

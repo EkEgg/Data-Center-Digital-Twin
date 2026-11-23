@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: action-consumer--configmap
+  labels:
+    component: action-consumer
+data:
+  INFLUXDB_HOST: http://influxdb:8181
+  INFLUXDB_DATABASE: dcdt
+  MQTT_CONSUMER_BROKER: tcp://mosquitto:1883
+  MQTT_CONSUMER_PREFIX_TOPIC: actuators
+  MQTT_CONSUMER_QOS: "0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: action-consumer--deployment
+  labels:
+    component: action-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: action-consumer
+  template:
+    metadata:
+      labels:
+        component: action-consumer
+    spec:
+      containers:
+        - name: api
+          image: registry.local/action-consumer:latest
+          env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: MQTT_CONSUMER_CLIENT_ID
+              value: $(_POD_NAME)
+          envFrom:
+            - configMapRef:
+                name: action-consumer--configmap
+          resources:
+            requests:
+              memory: 800Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: "1"

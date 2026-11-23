@@ -1,9 +1,9 @@
 package br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.services;
 
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.entities.site.Site;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.site.Site;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceService;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.SiteStateRepository;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceActionVisitor;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.SiteStateService;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -11,20 +11,20 @@ import java.util.Collection;
 @Service
 public class SiteDomainService {
 
-    private final SiteStateRepository siteStateRepository;
-    private final MaintenanceService maintenanceService;
+    private final SiteStateService siteStateService;
+    private final MaintenanceActionVisitor<Void> executingMaintenanceActionVisitor;
 
     public SiteDomainService(
-            SiteStateRepository siteStateRepository,
-            MaintenanceService maintenanceService
+            SiteStateService siteStateService,
+            MaintenanceActionVisitor<Void> executingMaintenanceActionVisitor
     ) {
-        this.siteStateRepository = siteStateRepository;
-        this.maintenanceService = maintenanceService;
+        this.siteStateService = siteStateService;
+        this.executingMaintenanceActionVisitor = executingMaintenanceActionVisitor;
     }
 
     public void maintain() {
-        Site site = siteStateRepository.getLatestSiteState();
-        Collection<MaintenanceAction> actions = site.getNecessaryActions();
-        maintenanceService.execute(actions);
+        Site site = siteStateService.getCurrentState();
+        Collection<MaintenanceAction> actions = site.getMaintenanceActions();
+        actions.forEach(action -> action.accept(executingMaintenanceActionVisitor));
     }
 }

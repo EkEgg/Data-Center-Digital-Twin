@@ -1,13 +1,49 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: digital-twin--configmap
+  name: digital-twin--configmap--env
   labels:
     component: digital-twin
 data:
   INFLUXDB_HOST: http://influxdb:8181
   INFLUXDB_DATABASE: dcdt
   SITE_MAINTENANCE_WORKER_RATE: "2000"
+  FILE_SITE_SPECIFICATION_FILE_PATH: /digital-twin/config/site.json
+  MQTT_PUBLISHER_BROKER: tcp://mosquitto:1883
+  MQTT_PUBLISHER_PREFIX_TOPIC: actuators
+  MQTT_PUBLISHER_QOS: "0"
+  MQTT_PUBLISHER_VENTILATORS_SUBTOPIC: "ventilators"
+  MQTT_PUBLISHER_DEHUMIDIFIERS_SUBTOPIC: "dehumidifiers"
+  MQTT_PUBLISHER_HUMIDIFIERS_SUBTOPIC: "humidifiers"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digital-twin--configmap--config
+  labels:
+    component: digital-twin
+data:
+  site.json: |
+    {
+      "aisles": [
+        {
+          "temperatureSensor": { "name": "aisle-01" },
+          "humiditySensor": { "name": "aisle-01" },
+          "ventilator": { "name": "aisle-01" },
+          "humidifier": { "name": "aisle-01" },
+          "dehumidifier": { "name": "aisle-01" },
+          "racks": [
+            {
+              "minTemperature": 0.0,
+              "maxTemperature": 100.0,
+              "targetMinTemperature": 40.0,
+              "minHumidity": 10.0,
+              "maxHumidity": 20.0
+            }
+          ]
+        }
+      ]
+    }
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -29,13 +65,22 @@ spec:
         - name: api
           image: registry.local/digital-twin:latest
           env:
+            - name: _POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: MQTT_PUBLISHER_CLIENT_ID
+              value: $(_POD_NAME)
             - name: LOGGING_LEVEL_IO_NETTY_UTIL_INTERNAL
               value: "DEBUG"
             - name: JAVA_TOOL_OPTIONS
               value: "--add-opens=java.base/java.nio=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Dio.netty.tryReflectionSetAccessible=true -XX:MaxDirectMemorySize=128M"
           envFrom:
             - configMapRef:
-                name: digital-twin--configmap
+                name: digital-twin--configmap--env
+          volumeMounts:
+            - name: config
+              mountPath: /digital-twin/config
           resources:
             requests:
               memory: 800Mi
@@ -43,3 +88,7 @@ spec:
             limits:
               memory: 1Gi
               cpu: "1"
+      volumes:
+        - name: config
+          configMap:
+            name: digital-twin--configmap--config

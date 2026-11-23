@@ -19,11 +19,11 @@ public class MqttReadingPublisherConfiguration {
     @Value("${mqtt-publisher.client-id}")
     private String clientId;
 
-    @Value("${mqtt-publisher.prefix-topic}")
-    private String prefixTopic;
-
     @Value("${mqtt-publisher.qos}")
     private int qualityOfService;
+
+    @Value("${mqtt-publisher.prefix-topic}")
+    private String prefixTopic;
 
     private MqttClient makeMqttClient() throws MqttException {
         return new MqttClient(broker, clientId, new MemoryPersistence());

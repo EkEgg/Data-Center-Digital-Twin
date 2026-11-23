@@ -1,0 +1,20 @@
+{
+  "aisles": [
+    {
+      "temperatureSensor": { "name": "aisle-01" },
+      "humiditySensor": { "name": "aisle-01" },
+      "ventilator": { "name": "aisle-01" },
+      "humidifier": { "name": "aisle-01" },
+      "dehumidifier": { "name": "aisle-01" },
+      "racks": [
+        {
+          "minTemperature": 0.0,
+          "maxTemperature": 100.0,
+          "targetMinTemperature": 40.0,
+          "minHumidity": 10.0,
+          "maxHumidity": 20.0
+        }
+      ]
+    }
+  ]
+}

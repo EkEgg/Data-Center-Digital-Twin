@@ -1,4 +1,5 @@
 resources:
+  - ActionConsumer
   - DigitalTwin
   - ReadingPublisher
   - ReadingConsumer

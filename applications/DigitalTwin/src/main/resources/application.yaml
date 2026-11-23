@@ -6,3 +6,13 @@ influxdb:
   database: ${INFLUXDB_DATABASE}
 site-maintenance-worker:
   rate: ${SITE_MAINTENANCE_WORKER_RATE}
+file-site-specification:
+  file-path: ${FILE_SITE_SPECIFICATION_FILE_PATH}
+mqtt-publisher:
+  broker: ${MQTT_PUBLISHER_BROKER}
+  client-id: ${MQTT_PUBLISHER_CLIENT_ID}
+  qos: ${MQTT_PUBLISHER_QOS}
+  prefix-topic: ${MQTT_PUBLISHER_PREFIX_TOPIC}
+  ventilators-subtopic: ${MQTT_PUBLISHER_VENTILATORS_SUBTOPIC}
+  dehumidifiers-subtopic: ${MQTT_PUBLISHER_DEHUMIDIFIERS_SUBTOPIC}
+  humidifiers-subtopic: ${MQTT_PUBLISHER_HUMIDIFIERS_SUBTOPIC}

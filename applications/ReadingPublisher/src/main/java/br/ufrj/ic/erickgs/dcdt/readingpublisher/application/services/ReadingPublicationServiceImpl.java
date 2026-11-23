@@ -1,9 +1,12 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.application.services;
 
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.dtos.LockedSensorState;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.interfaces.ReadingPublisher;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.interfaces.SensorStateService;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Reading;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Sensor;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.entities.SensorState;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingPublicationService;
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.task.AsyncTaskExecutor;
@@ -17,13 +20,19 @@ import java.util.concurrent.CompletableFuture;
 @Service
 public class ReadingPublicationServiceImpl implements ReadingPublicationService {
 
+    private final SensorStateService sensorStateService;
+
     private final ReadingPublisher readingPublisher;
     private final AsyncTaskExecutor taskExecutor;
 
     private final Logger logger = LoggerFactory.getLogger(ReadingPublicationServiceImpl.class);
 
-    public ReadingPublicationServiceImpl(ReadingPublisher readingPublisher) {
+    public ReadingPublicationServiceImpl(
+            SensorStateService sensorStateService,
+            ReadingPublisher readingPublisher
+    ) {
 
+        this.sensorStateService = sensorStateService;
         this.readingPublisher = readingPublisher;
 
         SimpleAsyncTaskExecutor threadPoolExecutor = new SimpleAsyncTaskExecutor();
@@ -31,31 +40,39 @@ public class ReadingPublicationServiceImpl implements ReadingPublicationService 
         this.taskExecutor = threadPoolExecutor;
     }
 
-    private void publishFromSource(ReadingSource readingSource) {
+    private void publish(Sensor sensor) {
 
-        Reading reading = readingSource.generateReading();
-        if (reading == null) {
-            return;
+        Reading reading;
+        try (LockedSensorState lockedState = sensorStateService.getLockedSensorState(sensor)) {
+
+            SensorState sensorState = lockedState.sensorState();
+
+            reading = sensorState.getNewestReading();
+            if (reading == null) {
+                return;
+            }
+
+            sensorState.setLastPublished(reading.time());
         }
 
         readingPublisher.publish(reading);
 
         logger.info(
-                "Published reading. Measurement: {}. Sensor: {}. Time: {}.",
-                reading.measurement(),
-                reading.sensor(),
+                "Published reading. Sensor: {}:{}. Time: {}.",
+                reading.sensor().measurement(),
+                reading.sensor().name(),
                 reading.time()
         );
     }
 
     @Override
-    public void publishFromSources(Collection<ReadingSource> readingSources) {
+    public void publish(Collection<Sensor> sensors) {
 
         Collection<CompletableFuture<?>> futures = new ArrayList<>();
 
-        for (ReadingSource readingSource : readingSources) {
+        for (Sensor sensor : sensors) {
             CompletableFuture<?> future = taskExecutor.submitCompletable(
-                    () -> publishFromSource(readingSource)
+                    () -> publish(sensor)
             );
             futures.add(future);
         }

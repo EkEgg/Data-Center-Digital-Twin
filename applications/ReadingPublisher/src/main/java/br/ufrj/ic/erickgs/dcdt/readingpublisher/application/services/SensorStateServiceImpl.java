@@ -1,81 +1,40 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.application.services;
 
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Reading;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.dtos.LockedSensorState;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.interfaces.SensorStateService;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.application.interfaces.SensorStateRepository;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Sensor;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.entities.SensorState;
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.SensorStateService;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.SensorService;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Collectors;
 
 @Service
 public class SensorStateServiceImpl implements SensorStateService {
 
-    private record SensorStateIdentifier (
-            String measurement,
-            String sensor
-    ) { }
+    private final Map<Sensor, LockedSensorState> lockedSensorStatesBySensor;
 
-    private record SensorStateRecord (
-            SensorState sensorState,
-            Lock lock
-    ) { }
-
-    private final Map<SensorStateIdentifier, SensorStateRecord> sensorStateRecords = new HashMap<>();
-
-    public SensorStateServiceImpl(Collection<SensorState> sensorStates) {
-        for (SensorState sensorState : sensorStates) {
-
-            SensorStateIdentifier identifier = new SensorStateIdentifier(
-                    sensorState.measurement(),
-                    sensorState.sensor()
-            );
-
-            SensorStateRecord record = new SensorStateRecord(
-                    sensorState,
-                    new ReentrantLock(true)
-            );
-
-            sensorStateRecords.put(identifier, record);
-        }
+    public SensorStateServiceImpl(SensorStateRepository sensorStateRepository) {
+        Collection<SensorState> sensorStates = sensorStateRepository.getSensorStates();
+        this.lockedSensorStatesBySensor = sensorStates.stream().collect(Collectors.toMap(
+                SensorState::sensor,
+                sensorState -> new LockedSensorState(sensorState, new ReentrantLock(true))
+        ));
     }
 
     @Override
-    public void offer(String measurement, String sensor, double sample) {
-
-        SensorStateIdentifier identifier = new SensorStateIdentifier(measurement, sensor);
-        SensorStateRecord record = sensorStateRecords.getOrDefault(identifier, null);
-
-        if (record == null) {
-            throw new IllegalArgumentException("Sensor state does not exist.");
-        }
-
-        record.lock.lock();
-        try {
-            record.sensorState.offer(sample);
-        } finally {
-            record.lock.unlock();
-        }
+    public Collection<Sensor> getRegisteredSensors() {
+        return lockedSensorStatesBySensor.keySet();
     }
 
     @Override
-    public Reading get(String measurement, String sensor) {
-
-        SensorStateIdentifier identifier = new SensorStateIdentifier(measurement, sensor);
-        SensorStateRecord record = sensorStateRecords.getOrDefault(identifier, null);
-
-        if (record == null) {
-            throw new IllegalArgumentException("Sensor state does not exist.");
-        }
-
-        record.lock.lock();
-        try {
-            return record.sensorState.reading();
-        } finally {
-            record.lock.unlock();
-        }
+    public LockedSensorState getLockedSensorState(Sensor sensor) {
+        LockedSensorState lockedSensorState = lockedSensorStatesBySensor.get(sensor);
+        lockedSensorState.lock().lock();
+        return lockedSensorState;
     }
 }

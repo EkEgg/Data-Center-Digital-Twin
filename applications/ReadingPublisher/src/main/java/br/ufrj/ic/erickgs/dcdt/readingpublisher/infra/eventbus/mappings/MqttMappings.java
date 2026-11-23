@@ -6,7 +6,13 @@ import br.ufrj.ic.erickgs.dcdt.readingpublisher.infra.eventbus.dtos.MqttReadingM
 public final class MqttMappings {
 
     public static String toTopic(String prefixTopic, Reading reading) {
-        return prefixTopic + "/" + reading.measurement() + "/" + reading.sensor();
+
+        String measurementSubtopic = switch (reading.sensor().measurement()) {
+            case TEMPERATURE -> "temperature";
+            case HUMIDITY -> "humidity";
+        };
+
+        return prefixTopic + "/" + measurementSubtopic + "/" + reading.sensor().name();
     }
 
     public static MqttReadingMessage toMqttReadingMessage(Reading reading) {

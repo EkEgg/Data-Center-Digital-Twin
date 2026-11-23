@@ -1,7 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.services;
 
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Sensor;
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingPublicationService;
-import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.ReadingSource;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.interfaces.SensorService;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -9,19 +10,20 @@ import java.util.Collection;
 @Service
 public class ReadingDomainService {
 
-    private final Collection<ReadingSource> readingSources;
+    private final SensorService sensorService;
     private final ReadingPublicationService readingPublicationService;
 
     public ReadingDomainService(
-            Collection<ReadingSource> readingSources,
+            SensorService sensorService,
             ReadingPublicationService readingPublicationService
     ) {
-        this.readingSources = readingSources;
+        this.sensorService = sensorService;
         this.readingPublicationService = readingPublicationService;
     }
 
     public void publish() {
-        readingPublicationService.publishFromSources(readingSources);
+        Collection<Sensor> sensorStates = sensorService.getSensors();
+        readingPublicationService.publish(sensorStates);
     }
 
 }

@@ -1,76 +1,40 @@
 package br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.entities;
 
 import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Reading;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.Sensor;
+import br.ufrj.ic.erickgs.dcdt.readingpublisher.domain.dto.SensorStateParameters;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Optional;
 import java.util.stream.DoubleStream;
 
 public class SensorState {
 
-    private final String sensor;
-    private final String measurement;
+    private final Sensor sensor;
+    private final SensorStateParameters parameters;
 
     private Double sample = null;
-    private Instant lastOffered = null;
+    private Instant time = null;
 
-    private final double minValueForAcceptance;
-    private final double maxValueForAcceptance;
+    private Instant lastPublished = null;
 
-    private final double minDifferenceForAcceptance;
-    private final double maxDifferenceForAcceptance;
+    private final Collection<Double> samplesForValidation = new ArrayList<>();
 
-    private final int minSamplesForValidation;
-    private final Collection<Double> samplesForValidation = new ArrayList<>();;
-
-    public SensorState(
-            String sensor,
-            String measurement,
-            Double minValueForAcceptance,
-            Double maxValueForAcceptance,
-            Double minDifferenceForAcceptance,
-            Double maxDifferenceForAcceptance,
-            Integer minSamplesForValidation
-    ) {
+    public SensorState(Sensor sensor, SensorStateParameters parameters) {
         this.sensor = sensor;
-        this.measurement = measurement;
+        this.parameters = parameters;
+    }
 
-        this.minValueForAcceptance = Optional.ofNullable(minValueForAcceptance).orElse(Double.MIN_VALUE);
-        this.maxValueForAcceptance = Optional.ofNullable(maxValueForAcceptance).orElse(Double.MAX_VALUE);
-        if (this.minValueForAcceptance > this.maxValueForAcceptance) {
-            throw new IllegalArgumentException(
-                    "minValueForAcceptance must not be greater than maxValueForAcceptance."
-            );
-        }
-
-        this.minDifferenceForAcceptance = Optional.ofNullable(minDifferenceForAcceptance).orElse(0.0);
-        this.maxDifferenceForAcceptance = Optional.ofNullable(maxDifferenceForAcceptance).orElse(Double.MAX_VALUE);
-        if (this.minDifferenceForAcceptance < 0) {
-            throw new IllegalArgumentException(
-                    "minDifferenceForAcceptance must not be negative."
-            );
-        }
-        if (this.minDifferenceForAcceptance > this.maxDifferenceForAcceptance) {
-            throw new IllegalArgumentException(
-                    "minDifferenceForAcceptance must not be greater than maxDifferenceForAcceptance."
-            );
-        }
-
-        this.minSamplesForValidation = Optional.ofNullable(minSamplesForValidation).orElse(1);
-        if (this.minSamplesForValidation < 1) {
-            throw new IllegalArgumentException(
-                    "minSamplesForValidation must be 1 or greater."
-            );
-        }
+    public Sensor sensor() {
+        return this.sensor;
     }
 
     private boolean isInvalid() {
         return sample == null;
     }
 
-    private void validate() {
+    private double getValueFromValidationSamples() {
 
         DoubleStream sortedSamples = samplesForValidation
                 .stream()
@@ -80,83 +44,73 @@ public class SensorState {
         int samplesCount = samplesForValidation.size();
 
         if (samplesCount % 2 == 1) {
-            sample = sortedSamples
+            return sortedSamples
                     .skip(samplesCount / 2)
                     .findFirst()
                     .orElseThrow();
         } else {
-            sample = sortedSamples
+            return sortedSamples
                     .skip(samplesCount / 2 - 1)
                     .limit(2)
                     .average()
                     .orElseThrow();
         }
-
-        samplesForValidation.clear();
     }
 
-    private void addForValidation(double sample) {
-        samplesForValidation.add(sample);
-        if (samplesForValidation.size() >= minSamplesForValidation) {
-            validate();
+    public boolean offer(double sample) {
+
+        Instant time = Instant.now();
+
+        if (sample < parameters.minValueForAcceptance()) {
+            return false;
         }
-    }
-
-    public void offer(double sample) {
-
-        lastOffered = Instant.now();
-
-        if (sample < minValueForAcceptance) {
-            return;
-        }
-        if (sample > maxValueForAcceptance) {
-            return;
+        if (sample > parameters.maxValueForAcceptance()) {
+            return false;
         }
 
         if (isInvalid()) {
-            addForValidation(sample);
-            return;
+
+            samplesForValidation.add(sample);
+            if (samplesForValidation.size() >= parameters.minSamplesForValidation()) {
+
+                this.sample = getValueFromValidationSamples();
+                this.time = time;
+
+                samplesForValidation.clear();
+            }
+
+            return true;
         }
 
-        double difference = Math.abs(this.sample - sample);
-
-        if (difference < minDifferenceForAcceptance) {
-            return;
-        }
-        if (difference > maxDifferenceForAcceptance) {
-            return;
+        double delta = Math.abs(this.sample - sample);
+        if (delta > parameters.maxDeltaForAcceptance()) {
+            return false;
         }
 
         this.sample = sample;
+        this.time = time;
+
+        return true;
     }
 
-    public String sensor() {
-        return sensor;
-    }
-
-    public String measurement() {
-        return measurement;
-    }
-
-    public double sample() {
-        return sample;
-    }
-
-    public Instant lastOffered() {
-        return lastOffered;
-    }
-
-    public Reading reading() {
+    public Reading getNewestReading() {
 
         if (isInvalid()) {
             return null;
         }
 
-        return new Reading(
-                measurement,
-                sensor,
-                lastOffered,
-                sample
-        );
+        if (parameters.keepReadingsNew()) {
+            time = Instant.now();
+        }
+
+        if (lastPublished != null && lastPublished.compareTo(time) == 0) {
+            return null;
+        }
+
+        return new Reading(sensor, time, sample);
+    }
+
+    public void setLastPublished(Instant time) {
+        this.lastPublished = time;
     }
 }

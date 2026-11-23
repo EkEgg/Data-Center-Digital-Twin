@@ -1,0 +1,26 @@
+[
+  {
+    "sensor": {
+      "measurement": "TEMPERATURE",
+      "name": "aisle-01"
+    },
+    "parameters": {
+      "minValueForAcceptance": -50.0,
+      "maxValueForAcceptance": 250.0,
+      "maxDeltaForAcceptance": 50.0
+    },
+    "initialValue": 20.0
+  },
+  {
+    "sensor": {
+      "measurement": "HUMIDITY",
+      "name": "aisle-01"
+    },
+    "parameters": {
+      "minValueForAcceptance": 0.0,
+      "maxValueForAcceptance": 100.0,
+      "maxDeltaForAcceptance": 10.0
+    },
+    "initialValue": 10.0
+  }
+]

@@ -19,8 +19,7 @@ public class SensorStateController {
 
     @PostMapping("/offers")
     public void offer(@RequestBody SampleOfferDto sampleOffer) {
-        sensorStateApplication.offer(
-                sampleOffer.measurement(),
+        sensorStateApplication.offerSample(
                 sampleOffer.sensor(),
                 sampleOffer.sample()
         );
