@@ -1,0 +1,39 @@
+{
+  "outsideTemperature": 295,
+  "zones": [
+    {
+      "id": "zone-01",
+      "temperature": 295,
+      "heatCapacity": 1005,
+      "heatTransferFactorWithOutside": 0.5
+    }
+  ],
+  "racks": [
+    {
+      "id": "rack-01",
+      "power": 600,
+      "recyclingFactor": 0.2
+    }
+  ],
+  "refrigerators": [
+    {
+      "id": "refrigerator-01",
+      "power": 120
+    }
+  ],
+  "heatTransfersWithRacks": [
+    {
+      "sourceId": "rack-01",
+      "zoneId": "zone-01",
+      "factor": 1
+    }
+  ],
+  "heatTransfersWithRefrigerators": [
+    {
+      "sourceId": "refrigerator-01",
+      "zoneId": "zone-01",
+      "factor": 1
+    }
+  ],
+  "heatTransfersWithZones": []
+}

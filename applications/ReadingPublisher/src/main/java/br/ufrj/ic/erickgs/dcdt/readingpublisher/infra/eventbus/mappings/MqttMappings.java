@@ -9,7 +9,7 @@ public final class MqttMappings {
 
         String measurementSubtopic = switch (reading.sensor().measurement()) {
             case TEMPERATURE -> "temperature";
-            case HUMIDITY -> "humidity";
+            case POWER -> "power";
         };
 
         return prefixTopic + "/" + measurementSubtopic + "/" + reading.sensor().name();

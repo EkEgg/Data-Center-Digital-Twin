@@ -2,25 +2,45 @@
   {
     "sensor": {
       "measurement": "TEMPERATURE",
-      "name": "aisle-01"
+      "name": "outside"
     },
     "parameters": {
-      "minValueForAcceptance": -50.0,
-      "maxValueForAcceptance": 250.0,
-      "maxDeltaForAcceptance": 50.0
-    },
-    "initialValue": 20.0
+      "minValueForAcceptance": 0,
+      "maxValueForAcceptance": 400,
+      "maxDeltaForAcceptance": 20
+    }
   },
   {
     "sensor": {
-      "measurement": "HUMIDITY",
-      "name": "aisle-01"
+      "measurement": "TEMPERATURE",
+      "name": "zone-01"
     },
     "parameters": {
-      "minValueForAcceptance": 0.0,
-      "maxValueForAcceptance": 100.0,
-      "maxDeltaForAcceptance": 10.0
+      "minValueForAcceptance": 0,
+      "maxValueForAcceptance": 400,
+      "maxDeltaForAcceptance": 20
+    }
+  },
+  {
+    "sensor": {
+      "measurement": "POWER",
+      "name": "rack-01"
     },
-    "initialValue": 10.0
+    "parameters": {
+      "minValueForAcceptance": 0,
+      "maxValueForAcceptance": 500000,
+      "maxDeltaForAcceptance": 1000
+    }
+  },
+  {
+    "sensor": {
+      "measurement": "POWER",
+      "name": "refrigerator-01"
+    },
+    "parameters": {
+      "minValueForAcceptance": 0,
+      "maxValueForAcceptance": 500000,
+      "maxDeltaForAcceptance": 1000
+    }
   }
 ]

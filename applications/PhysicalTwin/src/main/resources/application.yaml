@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: PhysicalTwin
+server:
+  port: ${WEB_SERVER_PORT}
+metrics-emission-worker:
+  rate: ${METRICS_EMISSION_WORKER_RATE}
+file-site:
+  file-path: ${FILE_SITE_FILE_PATH}
+integrator:
+  step: ${INTEGRATOR_STEP}
+reading-publisher:
+  url: ${READING_PUBLISHER_URL}
