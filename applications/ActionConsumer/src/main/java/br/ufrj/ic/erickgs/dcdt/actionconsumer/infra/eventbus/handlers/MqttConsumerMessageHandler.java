@@ -1,5 +1,7 @@
 package br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.handlers;
 
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.dtos.Actuator;
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.enums.ActuatorType;
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.dtos.MqttActionMessage;
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.mappings.MqttMappings;
 import org.eclipse.paho.mqttv5.client.IMqttMessageListener;
@@ -33,17 +35,24 @@ public class MqttConsumerMessageHandler implements IMqttMessageListener {
     }
 
     private void handleMessage(String topic, MqttMessage message) {
+
         byte[] messageBytes = message.getPayload();
         String messageString = new String(messageBytes, StandardCharsets.UTF_8);
 
+        ActuatorType actuatorType = MqttMappings.toActuatorType(topic, prefixTopic);
         String actuatorName = MqttMappings.toActuatorName(topic, prefixTopic);
-        MqttActionMessage actionMessage = jsonMapper.readValue(messageString, MqttActionMessage.class);
+
+        Actuator actuator = new Actuator(actuatorType, actuatorName);
 
         logger.info(
-                "Actuator {} received an action. Difference: {}.",
-                actuatorName,
-                actionMessage.difference()
+                "Actuator {}:{} received an action.",
+                actuator.type(),
+                actuator.name()
         );
+
+        MqttActionMessage actionMessage = jsonMapper.readValue(messageString, MqttActionMessage.class);
+
+
     }
 
     @Override
