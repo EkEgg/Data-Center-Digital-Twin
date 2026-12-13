@@ -7,5 +7,5 @@ import java.util.Collection;
 
 public interface ReadingRepository {
     Collection<Reading> getLatestTemperatureReadings(Collection<Sensor> sensors);
-    Collection<Reading> getLatestHumidityReadings(Collection<Sensor> sensors);
+    Collection<Reading> getLatestPowerReadings(Collection<Sensor> sensors);
 }

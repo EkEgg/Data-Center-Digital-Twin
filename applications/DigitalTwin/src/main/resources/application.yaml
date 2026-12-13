@@ -13,6 +13,8 @@ mqtt-publisher:
   client-id: ${MQTT_PUBLISHER_CLIENT_ID}
   qos: ${MQTT_PUBLISHER_QOS}
   prefix-topic: ${MQTT_PUBLISHER_PREFIX_TOPIC}
-  ventilators-subtopic: ${MQTT_PUBLISHER_VENTILATORS_SUBTOPIC}
-  dehumidifiers-subtopic: ${MQTT_PUBLISHER_DEHUMIDIFIERS_SUBTOPIC}
-  humidifiers-subtopic: ${MQTT_PUBLISHER_HUMIDIFIERS_SUBTOPIC}
+  refrigerators-subtopic: ${MQTT_PUBLISHER_REFRIGERATORS_SUBTOPIC}
+integrator:
+  step: ${INTEGRATOR_STEP}
+matrix-exponentiator:
+  terms: ${MATRIX_EXPONENTATOR_TERMS}

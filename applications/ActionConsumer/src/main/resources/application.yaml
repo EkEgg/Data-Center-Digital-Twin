@@ -6,3 +6,5 @@ mqtt-consumer:
   client-id: ${MQTT_CONSUMER_CLIENT_ID}
   prefix-topic: ${MQTT_CONSUMER_PREFIX_TOPIC}
   qos: ${MQTT_CONSUMER_QOS}
+physical-twin:
+  url: ${PHYSICAL_TWIN_URL}

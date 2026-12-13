@@ -4,10 +4,10 @@ import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.Actuator;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceAction;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceActionVisitor;
 
-public record DehumidifierConfigurationAction (
+public record RefrigeratorConfigurationAction(
         Actuator actuator,
-        boolean enable
-)  implements MaintenanceAction  {
+        double power
+) implements MaintenanceAction {
     @Override
     public <R> R accept(MaintenanceActionVisitor<R> visitor) {
         return visitor.visit(this);

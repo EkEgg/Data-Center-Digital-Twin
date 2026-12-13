@@ -1,9 +1,7 @@
 package br.ufrj.ic.erickgs.dcdt.digitaltwin.application.visitors;
 
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.application.interfaces.MaintenanceActionPublisher;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.DehumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.HumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.VentilatorConfigurationAction;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.RefrigeratorConfigurationAction;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.interfaces.MaintenanceActionVisitor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,33 +18,11 @@ public class MaintenanceActionPublishingVisitor implements MaintenanceActionVisi
     }
 
     @Override
-    public Void visit(VentilatorConfigurationAction action) {
+    public Void visit(RefrigeratorConfigurationAction action) {
         logger.info(
-                "Issuing ventilator config action. Actuator: {}. Air supply delta: {}.",
+                "Issuing refrigerator config action. Actuator: {}. Power: {}.",
                 action.actuator(),
-                action.airSupplyDelta()
-        );
-        maintenanceActionPublisher.publish(action);
-        return null;
-    }
-
-    @Override
-    public Void visit(HumidifierConfigurationAction action) {
-        logger.info(
-                "Issuing humidifier config action. Actuator: {}. Enable: {}.",
-                action.actuator(),
-                action.enable()
-        );
-        maintenanceActionPublisher.publish(action);
-        return null;
-    }
-
-    @Override
-    public Void visit(DehumidifierConfigurationAction action) {
-        logger.info(
-                "Issuing dehumidifier config action. Actuator: {}. Enable: {}.",
-                action.actuator(),
-                action.enable()
+                action.power()
         );
         maintenanceActionPublisher.publish(action);
         return null;

@@ -1,9 +1,7 @@
 package br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.publishers;
 
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.application.interfaces.MaintenanceActionPublisher;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.DehumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.HumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.VentilatorConfigurationAction;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.RefrigeratorConfigurationAction;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.interfaces.MqttActionMessage;
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.mappings.MqttMappings;
 import org.eclipse.paho.mqttv5.client.MqttClient;
@@ -21,22 +19,16 @@ public class MqttMaintenanceActionPublisherImpl implements MaintenanceActionPubl
 
     private final String prefixTopic;
     private final String ventilatorsSubtopic;
-    private final String humidifiersSubtopic;
-    private final String dehumidifiersSubtopic;
 
     public MqttMaintenanceActionPublisherImpl(
             MqttClient mqttClient,
             int qualityOfService,
             String prefixTopic,
-            String ventilatorsSubtopic,
-            String humidifiersSubtopic,
-            String dehumidifiersSubtopic
+            String ventilatorsSubtopic
     ) {
         this.mqttClient = mqttClient;
         this.prefixTopic = prefixTopic;
         this.ventilatorsSubtopic = ventilatorsSubtopic;
-        this.humidifiersSubtopic = humidifiersSubtopic;
-        this.dehumidifiersSubtopic = dehumidifiersSubtopic;
         this.qualityOfService = qualityOfService;
     }
 
@@ -66,23 +58,9 @@ public class MqttMaintenanceActionPublisherImpl implements MaintenanceActionPubl
     }
 
     @Override
-    public void publish(VentilatorConfigurationAction action) {
+    public void publish(RefrigeratorConfigurationAction action) {
         String topic = MqttMappings.toTopic(prefixTopic, ventilatorsSubtopic, action.actuator());
-        MqttActionMessage message = MqttMappings.toMqttVentilatorConfigurationActionMessage(action);
-        publish(topic, message);
-    }
-
-    @Override
-    public void publish(HumidifierConfigurationAction action) {
-        String topic = MqttMappings.toTopic(prefixTopic, humidifiersSubtopic, action.actuator());
-        MqttActionMessage message = MqttMappings.toMqttHumidifierConfigurationActionMessage(action);
-        publish(topic, message);
-    }
-
-    @Override
-    public void publish(DehumidifierConfigurationAction action) {
-        String topic = MqttMappings.toTopic(prefixTopic, dehumidifiersSubtopic, action.actuator());
-        MqttActionMessage message = MqttMappings.toMqttDehumidifierConfigurationActionMessage(action);
+        MqttActionMessage message = MqttMappings.toMqttRefrigeratorConfigurationActionMessage(action);
         publish(topic, message);
     }
 }

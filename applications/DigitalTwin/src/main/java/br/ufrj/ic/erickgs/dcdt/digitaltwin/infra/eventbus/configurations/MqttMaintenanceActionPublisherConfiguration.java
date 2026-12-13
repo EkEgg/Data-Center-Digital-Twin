@@ -25,14 +25,8 @@ public class MqttMaintenanceActionPublisherConfiguration {
     @Value("${mqtt-publisher.prefix-topic}")
     private String prefixTopic;
 
-    @Value("${mqtt-publisher.ventilators-subtopic}")
-    private String ventilatorsSubtopic;
-
-    @Value("${mqtt-publisher.humidifiers-subtopic}")
-    private String humidifiersSubtopic;
-
-    @Value("${mqtt-publisher.dehumidifiers-subtopic}")
-    private String dehumidifiersSubtopic;
+    @Value("${mqtt-publisher.refrigerators-subtopic}")
+    private String refrigeratorsSubtopic;
 
     private MqttClient makeMqttClient() throws MqttException {
         return new MqttClient(broker, clientId, new MemoryPersistence());
@@ -53,9 +47,7 @@ public class MqttMaintenanceActionPublisherConfiguration {
                 client,
                 qualityOfService,
                 prefixTopic,
-                ventilatorsSubtopic,
-                humidifiersSubtopic,
-                dehumidifiersSubtopic
+                refrigeratorsSubtopic
         );
     }
 }

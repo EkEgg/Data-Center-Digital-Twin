@@ -1,5 +1,6 @@
 package br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.configurations;
 
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.application.interfaces.ActionsApplication;
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.callbacks.MqttConsumerCallback;
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.handlers.MqttConsumerMessageHandler;
 import org.eclipse.paho.mqttv5.client.*;
@@ -46,8 +47,9 @@ public class MqttConsumerConfiguration {
     }
 
     @Bean
-    public MqttConsumerMessageHandler makeMqttConsumerMessageHandler() {
-        return new MqttConsumerMessageHandler(prefixTopic);
+    public MqttConsumerMessageHandler makeMqttConsumerMessageHandler(ApplicationContext context) {
+        ActionsApplication actionsApplication = context.getBean(ActionsApplication.class);
+        return new MqttConsumerMessageHandler(prefixTopic, actionsApplication);
     }
 
     @Bean

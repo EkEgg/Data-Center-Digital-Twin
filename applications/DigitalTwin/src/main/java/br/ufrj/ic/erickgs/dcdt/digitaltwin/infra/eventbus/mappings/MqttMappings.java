@@ -1,12 +1,8 @@
 package br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.mappings;
 
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.Actuator;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.DehumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.HumidifierConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.VentilatorConfigurationAction;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.dtos.MqttDehumidifierConfigurationActionMessage;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.dtos.MqttHumidifierConfigurationActionMessage;
-import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.dtos.MqttVentilatorConfigurationActionMessage;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.actions.RefrigeratorConfigurationAction;
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.infra.eventbus.dtos.MqttRefrigeratorConfigurationActionMessage;
 
 public class MqttMappings {
 
@@ -14,22 +10,10 @@ public class MqttMappings {
         return prefixTopic + "/" + actuatorTypeTopic + "/" + actuator.name();
     }
 
-    public static MqttDehumidifierConfigurationActionMessage toMqttDehumidifierConfigurationActionMessage(
-            DehumidifierConfigurationAction action
+    public static MqttRefrigeratorConfigurationActionMessage toMqttRefrigeratorConfigurationActionMessage(
+            RefrigeratorConfigurationAction action
     ) {
-        return new MqttDehumidifierConfigurationActionMessage(action.enable());
-    }
-
-    public static MqttHumidifierConfigurationActionMessage toMqttHumidifierConfigurationActionMessage(
-            HumidifierConfigurationAction action
-    ) {
-        return new MqttHumidifierConfigurationActionMessage(action.enable());
-    }
-
-    public static MqttVentilatorConfigurationActionMessage toMqttVentilatorConfigurationActionMessage(
-            VentilatorConfigurationAction action
-    ) {
-        return new MqttVentilatorConfigurationActionMessage(action.airSupplyDelta());
+        return new MqttRefrigeratorConfigurationActionMessage(action.power());
     }
 
 }

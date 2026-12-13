@@ -1,9 +1,23 @@
 package br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.sitespecification;
 
-public record RackSpecification (
-    double minTemperature,
-    double maxTemperature,
-    double targetMinTemperature,
-    double minHumidity,
-    double maxHumidity
-) { }
+import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.Sensor;
+
+import java.util.Objects;
+
+public record RackSpecification(
+        String id,
+        Sensor powerSensor,
+        double recyclingFactor
+) {
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        RackSpecification that = (RackSpecification) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+}

@@ -34,11 +34,12 @@ public class InfluxDbReadingRepositoryImpl implements ReadingRepository {
                 .toList();
 
         String query = String.format("""
-                SELECT DISTINCT ON (sensor)
-                    sensor, value, time
+                SELECT
+                    sensor,
+                    last_value(value ORDER BY time) AS value
                 FROM %s
                 WHERE sensor IN (%s)
-                ORDER BY sensor, time DESC;
+                GROUP BY sensor
         """, measurement, String.join(", ", queryParameterNames));
 
         List<String> sensorTagsList = sensors.stream().map(Sensor::name).toList();
@@ -58,7 +59,7 @@ public class InfluxDbReadingRepositoryImpl implements ReadingRepository {
     }
 
     @Override
-    public Collection<Reading> getLatestHumidityReadings(Collection<Sensor> sensors) {
-        return getLatestReadingsOfMeasurement("humidity", sensors);
+    public Collection<Reading> getLatestPowerReadings(Collection<Sensor> sensors) {
+        return getLatestReadingsOfMeasurement("power", sensors);
     }
 }

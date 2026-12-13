@@ -1,6 +1,9 @@
 package br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.mappings;
 
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.dtos.Actuator;
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.dtos.actions.RefrigeratorConfigurationAction;
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.enums.ActuatorType;
+import br.ufrj.ic.erickgs.dcdt.actionconsumer.infra.eventbus.dtos.actions.MqttRefrigeratorConfigurationActionMessage;
 
 public final class MqttMappings {
 
@@ -30,15 +33,23 @@ public final class MqttMappings {
         String actuatorTypeSubtopic = toTopicParts(topic, prefixTopic).actuatorTypeSubtopic();
 
         return switch (actuatorTypeSubtopic) {
-            case "ventilators" -> ActuatorType.VENTILATOR;
-            case "humidifiers" -> ActuatorType.HUMIDIFIER;
-            case "dehumidifiers" -> ActuatorType.DEHUMIDIFIER;
+            case "refrigerators" -> ActuatorType.REFRIGERATOR;
             default -> throw new IllegalArgumentException("Actuator type subtopic has no matching type.");
         };
     }
 
     public static String toActuatorName(String topic, String prefixTopic) {
         return toTopicParts(topic, prefixTopic).nameSubtopic();
+    }
+
+    public static RefrigeratorConfigurationAction toRefrigeratorConfigurationAction(
+            Actuator refrigerator,
+            MqttRefrigeratorConfigurationActionMessage message
+    ) {
+        return new RefrigeratorConfigurationAction(
+                refrigerator,
+                message.power()
+        );
     }
 
 }

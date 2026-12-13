@@ -6,6 +6,5 @@ import java.time.Instant;
 
 public record Reading(
         Sensor sensor,
-        double value,
-        Instant time
+        double value
 ) { }

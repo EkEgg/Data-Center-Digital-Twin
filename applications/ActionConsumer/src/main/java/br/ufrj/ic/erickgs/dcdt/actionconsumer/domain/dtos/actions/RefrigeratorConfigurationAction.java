@@ -2,7 +2,7 @@ package br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.dtos.actions;
 
 import br.ufrj.ic.erickgs.dcdt.actionconsumer.domain.dtos.Actuator;
 
-public record HumidifierConfigurationAction (
+public record RefrigeratorConfigurationAction(
         Actuator actuator,
-        boolean enable
+        double power
 ) { }

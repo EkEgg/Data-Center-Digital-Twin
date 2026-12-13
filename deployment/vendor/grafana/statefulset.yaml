@@ -45,10 +45,10 @@ spec:
               mountPath: /grafana/data
           resources:
             requests:
-              memory: 576Mi
+              memory: 600Mi
               cpu: "1"
             limits:
-              memory: 608Mi
+              memory: 632Mi
   volumeClaimTemplates:
     - metadata:
         name: data
