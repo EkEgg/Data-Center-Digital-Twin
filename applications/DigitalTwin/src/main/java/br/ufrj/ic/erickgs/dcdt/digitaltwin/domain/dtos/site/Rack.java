@@ -7,7 +7,9 @@ import java.util.Objects;
 public record Rack(
         String id,
         double power,
-        double recyclingFactor
+        double recyclingFactor,
+        double maxTemperature,
+        double minTemperature
 ) {
     @Override
     public boolean equals(Object o) {

@@ -1,6 +1,6 @@
 resources:
-  # - ActionConsumer
-  # - DigitalTwin
+  - ActionConsumer
+  - DigitalTwin
   - PhysicalTwin
   - ReadingPublisher
   - ReadingConsumer

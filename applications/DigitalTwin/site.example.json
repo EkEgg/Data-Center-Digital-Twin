@@ -1,39 +1,48 @@
 {
-  "outsideTemperature": 295,
+  "outsideTemperatureSensor": {
+    "name": "outside"
+  },
   "zones": [
     {
       "id": "zone-01",
-      "temperature": 295,
-      "heatCapacity": 1005,
-      "heatTransferFactorWithOutside": 0.5
+      "temperatureSensor": {
+        "name": "zone-01"
+      },
+      "heatCapacityParameterName": "zone-01-c",
+      "heatTransferFactorWithOutsideParameterName": "zone-01-cext",
+      "targetTemperature": 296.15,
+      "refrigerator": {
+        "id": "refrigerator-01",
+        "powerSensor": {
+          "name": "refrigerator-01"
+        },
+        "powerActuator": {
+          "name": "refrigerator-01"
+        },
+        "effectFactorParameterName": "refrigerator-01-c",
+        "maxPower": 20000,
+        "minPower": 4000
+      },
+      "racks": [
+        {
+          "id": "rack-01",
+          "powerSensor": {
+            "id": "rack-01"
+          },
+          "recyclingFactorParameterName": "rack-01-c",
+          "minTemperature": 288.15,
+          "maxTemperature": 305.15
+        },
+        {
+          "id": "rack-02",
+          "powerSensor": {
+            "id": "rack-02"
+          },
+          "recyclingFactorParameterName": "rack-02-c",
+          "minTemperature": 290.15,
+          "maxTemperature": 300.15
+        }
+      ]
     }
-  ],
-  "racks": [
-    {
-      "id": "rack-01",
-      "power": 600,
-      "recyclingFactor": 0.2
-    }
-  ],
-  "refrigerators": [
-    {
-      "id": "refrigerator-01",
-      "power": 120
-    }
-  ],
-  "heatTransfersWithRacks": [
-    {
-      "sourceId": "rack-01",
-      "zoneId": "zone-01",
-      "factor": 1
-    }
-  ],
-  "heatTransfersWithRefrigerators": [
-    {
-      "sourceId": "refrigerator-01",
-      "zoneId": "zone-01",
-      "factor": 1
-    }
-  ],
-  "heatTransfersWithZones": []
+  ]
 }

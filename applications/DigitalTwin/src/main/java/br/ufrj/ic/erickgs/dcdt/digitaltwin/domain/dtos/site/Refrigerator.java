@@ -9,6 +9,8 @@ public record Refrigerator(
         String id,
         double power,
         double maxPower,
+        double minPower,
+        double effectFactor,
         Actuator powerActuator
 ) {
     @Override

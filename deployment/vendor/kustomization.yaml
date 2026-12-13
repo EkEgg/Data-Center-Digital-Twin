@@ -2,4 +2,4 @@ resources:
   - mosquitto
   - influxdb
   # - influxdb-ui
-  # - grafana
+  - grafana

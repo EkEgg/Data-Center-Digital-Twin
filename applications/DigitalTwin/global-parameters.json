@@ -1,0 +1,5 @@
+{
+  "temperatureSafetyMargin": 2,
+  "criticalTargetTime": 10,
+  "nonCriticalTimeTargetTime": 120
+}

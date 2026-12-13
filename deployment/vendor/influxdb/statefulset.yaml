@@ -49,10 +49,10 @@ spec:
               mountPath: /influxdb/plugins
           resources:
             requests:
-              memory: 1Gi
+              memory: 800Mi
               cpu: "1"
             limits:
-              memory: 2Gi
+              memory: 1600Mi
   volumeClaimTemplates:
     - metadata:
         name: data

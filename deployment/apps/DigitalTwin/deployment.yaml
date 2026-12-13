@@ -7,14 +7,14 @@ metadata:
 data:
   INFLUXDB_HOST: http://influxdb:8181
   INFLUXDB_DATABASE: dcdt
-  SITE_MAINTENANCE_WORKER_RATE: "2000"
+  SITE_MAINTENANCE_WORKER_RATE: "3000"
   FILE_SITE_SPECIFICATION_FILE_PATH: /digital-twin/config/site.json
   MQTT_PUBLISHER_BROKER: tcp://mosquitto:1883
   MQTT_PUBLISHER_PREFIX_TOPIC: actuators
-  MQTT_PUBLISHER_QOS: "0"
-  MQTT_PUBLISHER_VENTILATORS_SUBTOPIC: "ventilators"
-  MQTT_PUBLISHER_DEHUMIDIFIERS_SUBTOPIC: "dehumidifiers"
-  MQTT_PUBLISHER_HUMIDIFIERS_SUBTOPIC: "humidifiers"
+  MQTT_PUBLISHER_QOS: "1"
+  MQTT_PUBLISHER_REFRIGERATORS_SUBTOPIC: "refrigerators"
+  FILE_SITE_PARAMETERS_FILE_PATH: /digital-twin/config/site-parameters.json
+  FILE_GLOBAL_PARAMETERS_FILE_PATH: /digital-twin/config/global-parameters.json
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -25,24 +25,81 @@ metadata:
 data:
   site.json: |
     {
-      "aisles": [
+      "outsideTemperatureSensor": {
+        "name": "outside"
+      },
+      "zones": [
         {
-          "temperatureSensor": { "name": "aisle-01" },
-          "humiditySensor": { "name": "aisle-01" },
-          "ventilator": { "name": "aisle-01" },
-          "humidifier": { "name": "aisle-01" },
-          "dehumidifier": { "name": "aisle-01" },
+          "id": "zone-01",
+          "temperatureSensor": {
+            "name": "zone-01"
+          },
+          "heatCapacityParameterName": "zone-01-c",
+          "heatTransferFactorWithOutsideParameterName": "zone-01-cext",
+          "targetTemperature": 295,
+          "refrigerator": {
+            "id": "refrigerator-01",
+            "powerSensor": {
+              "name": "refrigerator-01"
+            },
+            "powerActuator": {
+              "name": "refrigerator-01"
+            },
+            "effectFactorParameterName": "refrigerator-01-c",
+            "maxPower": 20000,
+            "minPower": 4000
+          },
           "racks": [
             {
-              "minTemperature": 0.0,
-              "maxTemperature": 100.0,
-              "targetMinTemperature": 40.0,
-              "minHumidity": 10.0,
-              "maxHumidity": 20.0
+              "id": "rack-01",
+              "powerSensor": {
+                "name": "rack-01"
+              },
+              "recyclingFactorParameterName": "rack-01-c",
+              "minTemperature": 288.15,
+              "maxTemperature": 305.15
+            },
+            {
+              "id": "rack-02",
+              "powerSensor": {
+                "name": "rack-02"
+              },
+              "recyclingFactorParameterName": "rack-02-c",
+              "minTemperature": 290.15,
+              "maxTemperature": 300.15
             }
           ]
         }
       ]
+    }
+  site-parameters.json: |
+    [
+      {
+        "name": "zone-01-c",
+        "value": 48000
+      },
+      {
+        "name": "zone-01-cext",
+        "value": 13
+      },
+      {
+        "name": "refrigerator-01-c",
+        "value": 1
+      },
+      {
+        "name": "rack-01-c",
+        "value": 0.2
+      },
+      {
+        "name": "rack-02-c",
+        "value": 0.3
+      }
+    ]
+  global-parameters.json: |
+    {
+      "temperatureSafetyMargin": 2,
+      "criticalTargetTime": 10,
+      "nonCriticalTimeTargetTime": 120
     }
 ---
 apiVersion: apps/v1
@@ -83,10 +140,10 @@ spec:
               mountPath: /digital-twin/config
           resources:
             requests:
-              memory: 800Mi
+              memory: 600Mi
               cpu: 250m
             limits:
-              memory: 1Gi
+              memory: 800Mi
               cpu: "1"
       volumes:
         - name: config

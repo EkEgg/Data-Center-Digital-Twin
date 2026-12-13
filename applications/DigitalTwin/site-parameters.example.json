@@ -1,0 +1,22 @@
+[
+  {
+    "name": "zone-01-c",
+    "value": 1
+  },
+  {
+    "name": "zone-01-cext",
+    "value": 0.2
+  },
+  {
+    "name": "refrigerator-01-c",
+    "value": 1
+  },
+  {
+    "name": "rack-01-c",
+    "value": 0.2
+  },
+  {
+    "name": "rack-02-c",
+    "value": 0.3
+  }
+]

@@ -103,7 +103,7 @@ public class SensorState {
             time = Instant.now();
         }
 
-        if (lastPublished != null && lastPublished.compareTo(time) == 0) {
+        if (lastPublished != null && !time.isAfter(lastPublished)) {
             return null;
         }
 

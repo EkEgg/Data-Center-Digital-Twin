@@ -9,7 +9,9 @@ public record RefrigeratorSpecification(
         String id,
         Sensor powerSensor,
         Actuator powerActuator,
-        double maxPower
+        String effectFactorParameterName,
+        double maxPower,
+        double minPower
 ) {
     @Override
     public boolean equals(Object o) {

@@ -2,13 +2,17 @@ package br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.sitespecification;
 
 import br.ufrj.ic.erickgs.dcdt.digitaltwin.domain.dtos.Sensor;
 
+import java.util.Collection;
 import java.util.Objects;
 
 public record ZoneSpecification(
         String id,
         Sensor temperatureSensor,
-        double heatCapacity,
-        double heatTransferFactorWithOutside
+        String heatCapacityParameterName,
+        String heatTransferFactorWithOutsideParameterName,
+        double targetTemperature,
+        RefrigeratorSpecification refrigerator,
+        Collection<RackSpecification> racks
 ) {
     @Override
     public boolean equals(Object o) {

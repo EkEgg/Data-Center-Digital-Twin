@@ -7,7 +7,9 @@ import java.util.Objects;
 public record RackSpecification(
         String id,
         Sensor powerSensor,
-        double recyclingFactor
+        String recyclingFactorParameterName,
+        double maxTemperature,
+        double minTemperature
 ) {
     @Override
     public boolean equals(Object o) {

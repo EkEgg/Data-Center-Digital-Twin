@@ -14,7 +14,7 @@ mqtt-publisher:
   qos: ${MQTT_PUBLISHER_QOS}
   prefix-topic: ${MQTT_PUBLISHER_PREFIX_TOPIC}
   refrigerators-subtopic: ${MQTT_PUBLISHER_REFRIGERATORS_SUBTOPIC}
-integrator:
-  step: ${INTEGRATOR_STEP}
-matrix-exponentiator:
-  terms: ${MATRIX_EXPONENTATOR_TERMS}
+file-site-parameters:
+  file-path: ${FILE_SITE_PARAMETERS_FILE_PATH}
+file-global-parameters:
+  file-path: ${FILE_GLOBAL_PARAMETERS_FILE_PATH}

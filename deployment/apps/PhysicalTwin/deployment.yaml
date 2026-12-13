@@ -25,26 +25,36 @@ data:
         {
           "id": "zone-01",
           "temperature": 295,
-          "heatCapacity": 1005,
-          "heatTransferFactorWithOutside": 0.5
+          "heatCapacity": 48000,
+          "heatTransferFactorWithOutside": 13
         }
       ],
       "racks": [
         {
           "id": "rack-01",
-          "power": 600,
+          "power": 12000,
           "recyclingFactor": 0.2
+        },
+        {
+          "id": "rack-02",
+          "power": 12000,
+          "recyclingFactor": 0.3
         }
       ],
       "refrigerators": [
         {
           "id": "refrigerator-01",
-          "power": 120
+          "power": 6000
         }
       ],
       "heatTransfersWithRacks": [
         {
           "sourceId": "rack-01",
+          "zoneId": "zone-01",
+          "factor": 1
+        },
+        {
+          "sourceId": "rack-02",
           "zoneId": "zone-01",
           "factor": 1
         }
@@ -89,10 +99,10 @@ spec:
               mountPath: /physical-twin/config
           resources:
             requests:
-              memory: 800Mi
+              memory: 600Mi
               cpu: 250m
             limits:
-              memory: 1Gi
+              memory: 800Mi
               cpu: "1"
       volumes:
         - name: config

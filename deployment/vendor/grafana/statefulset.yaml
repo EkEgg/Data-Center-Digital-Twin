@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: grafana
-          image: grafana/grafana:13.2.2-distroless-slim
+          image: grafana/grafana:13.2.2-distroless
           envFrom:
             - configMapRef:
                 name: grafana--configmap
@@ -48,7 +48,7 @@ spec:
               memory: 600Mi
               cpu: "1"
             limits:
-              memory: 632Mi
+              memory: 1Gi
   volumeClaimTemplates:
     - metadata:
         name: data
@@ -59,4 +59,4 @@ spec:
           - ReadWriteOnce
         resources:
           requests:
-            storage: 10Mi
+            storage: 2Gi

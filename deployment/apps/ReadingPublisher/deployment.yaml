@@ -29,7 +29,7 @@ data:
         "parameters": {
           "minValueForAcceptance": 0,
           "maxValueForAcceptance": 400,
-          "maxDeltaForAcceptance": 20
+          "maxDeltaForAcceptance": 5
         }
       },
       {
@@ -40,13 +40,24 @@ data:
         "parameters": {
           "minValueForAcceptance": 0,
           "maxValueForAcceptance": 400,
-          "maxDeltaForAcceptance": 20
+          "maxDeltaForAcceptance": 5
         }
       },
       {
         "sensor": {
           "measurement": "POWER",
           "name": "rack-01"
+        },
+        "parameters": {
+          "minValueForAcceptance": 0,
+          "maxValueForAcceptance": 500000,
+          "maxDeltaForAcceptance": 1000
+        }
+      },
+      {
+        "sensor": {
+          "measurement": "POWER",
+          "name": "rack-02"
         },
         "parameters": {
           "minValueForAcceptance": 0,
@@ -104,10 +115,10 @@ spec:
               mountPath: /reading-publisher/config
           resources:
             requests:
-              memory: 800Mi
+              memory: 600Mi
               cpu: 250m
             limits:
-              memory: 1Gi
+              memory: 800Mi
               cpu: "1"
       volumes:
         - name: config
